@@ -40,6 +40,15 @@ const Footer = () => {
       text2: "Floor 3. Mille Malle , Sukhumvit 20",
       key: "logo5",
     },
+    {
+      portal:
+        "https://www.google.com/maps/dir/?api=1&destination=695+Moo+12+Bang+Kaeo+Bang+Phli+District+Samut+Prakan+10540",
+      logo: img5,
+      text: "CO-DE academy x Project Lab.",
+      text2: "Wonderwild Building, 5th Floor, Happitat at The Forestias, Bangna",
+      key: "logo6",
+      stacked: true,
+    },
   ];
 
   const contactList = contacts.map((contact) => (
@@ -59,11 +68,17 @@ const Footer = () => {
         href={contact.portal}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex flex-col justify-center text-xs font-bold wrap-anywhere sm:text-base md:flex-row md:items-center md:gap-1"
+        className={`flex flex-col justify-center text-xs font-bold wrap-anywhere sm:text-base ${
+          contact.stacked ? "" : "md:flex-row md:items-center md:gap-1"
+        }`}
       >
         <span>{contact.text}</span>
         {contact.text2 && (
-          <span className="text-sm font-normal sm:text-base md:whitespace-nowrap md:text-base">
+          <span
+            className={`text-sm font-normal sm:text-base ${
+              contact.stacked ? "" : "md:whitespace-nowrap"
+            }`}
+          >
             {contact.text2}
           </span>
         )}

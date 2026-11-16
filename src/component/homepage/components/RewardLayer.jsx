@@ -24,6 +24,8 @@ import img11 from "@/assets/reward/Boeing.webp";
 import img12 from "@/assets/reward/Pong.webp";
 import img13 from "@/assets/reward/Metta.webp";
 import img14 from "@/assets/reward/Athera.webp";
+import img15 from "@/assets/reward/Khaohom.webp";
+import img16 from "@/assets/reward/Plearn.webp";
 
 const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
@@ -209,6 +211,24 @@ const RewardLayer = () => {
       title: dict.reward_detail_13,
       desc: dict.reward_detail_13_1,
       location: dict.reward_detail_13_2,
+    },
+    {
+      img: img15,
+      title: dict.reward_detail_14,
+      desc: dict.reward_detail_14_1,
+      location: dict.reward_detail_14_2,
+    },
+    {
+      img: img16,
+      title: dict.reward_detail_15,
+      desc: dict.reward_detail_15_1,
+      location: dict.reward_detail_15_2,
+    },
+    {
+      img: img10,
+      title: dict.reward_detail_16,
+      desc: dict.reward_detail_16_1,
+      location: dict.reward_detail_16_2,
     },
   ];
 

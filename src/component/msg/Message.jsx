@@ -9,11 +9,23 @@ import Line from "@/assets/logos/lineicon.webp";
 import Messages from "@/assets/logos/messenger.webp";
 import Map from "@/assets/logos/googlemap.webp";
 
+const branches = [
+  {
+    name: "สาขาสุขุมวิท 20",
+    href: "https://www.google.com/maps/dir//Mille+Malle,+66%2F4+Sukhumvit+20+Alley,+Khwaeng+Khlong+Toei,+Khlong+Toei,+Bangkok+10110/@13.76256,100.548608,13z/data=!4m8!4m7!1m0!1m5!1m1!1s0x30e29f032bf39a7d:0x564b0009c4c3366b!2m2!1d100.5635712!2d13.7300775?entry=ttu&g_ep=EgoyMDI2MDYwMS4wIKXMDSoASAFQAw%3D%3D",
+  },
+  {
+    name: "สาขาบางนา",
+    href: "https://www.google.com/maps/dir/?api=1&destination=695+Moo+12+Bang+Kaeo+Bang+Phli+District+Samut+Prakan+10540",
+  },
+];
+
 const Message = ({ announcementVisible }) => {
   const wrapperRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [consentStatus] = useContext(CookieConsentContext);
   const [isMobile, setIsMobile] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
 
   const iconStyle = () => ({
     width: isMobile ? "40px" : "50px",
@@ -57,6 +69,10 @@ const Message = ({ announcementVisible }) => {
 
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
+
+  useEffect(() => {
+    if (!open) setMapOpen(false);
+  }, [open]);
 
   return (
     <>
@@ -151,23 +167,44 @@ const Message = ({ announcementVisible }) => {
               />
             </a>
 
-            <a
-              href="https://www.google.com/maps/dir//Mille+Malle,+66%2F4+Sukhumvit+20+Alley,+Khwaeng+Khlong+Toei,+Khlong+Toei,+Bangkok+10110/@13.76256,100.548608,13z/data=!4m8!4m7!1m0!1m5!1m1!1s0x30e29f032bf39a7d:0x564b0009c4c3366b!2m2!1d100.5635712!2d13.7300775?entry=ttu&g_ep=EgoyMDI2MDYwMS4wIKXMDSoASAFQAw%3D%3D" // ใส่ URL หมุดจริงของสถาบันคุณตรงนี้ได้เลยครับ เช่น https://maps.app.goo.gl/...
-              target="_blank"
-              rel="noopener noreferrer"
-              style={iconStyle()}
-              aria-label="วิธีการเดินทางมาที่ CO-DE Academy"
-            >
-              <Image
-                src={Map}
-                alt="Location"
-                width={400}
-                height={400}
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="h-full w-full scale-[1.4] object-contain"
-              />
-            </a>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation(); // กันไม่ให้ div ด้านนอกปิดป๊อปอัป
+                  setMapOpen((v) => !v);
+                }}
+                style={iconStyle()}
+                aria-label="เลือกสาขาเพื่อดูเส้นทาง CO-DE Academy"
+                aria-expanded={mapOpen}
+              >
+                <Image
+                  src={Map}
+                  alt="Location"
+                  width={400}
+                  height={400}
+                  priority
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="h-full w-full scale-[1.4] object-contain"
+                />
+              </button>
+
+              {mapOpen && (
+                <div className="absolute right-full top-1/2 mr-3 flex -translate-y-1/2 flex-col gap-2">
+                  {branches.map((branch) => (
+                    <a
+                      key={branch.name}
+                      href={branch.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#042451] shadow-lg backdrop-blur md:text-sm"
+                    >
+                      {branch.name}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
 

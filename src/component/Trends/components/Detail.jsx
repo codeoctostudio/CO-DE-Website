@@ -5,6 +5,12 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/hook/useLanguage";
 
+// แปลง "\\n" (ถูก escape ซ้ำ) และ \r\n ให้เป็น newline จริง
+const normalizeText = (s) =>
+  String(s ?? "")
+    .replace(/\\n/g, "\n")
+    .replace(/\r\n/g, "\n");
+
 const TrendsContent = () => {
   const { langPath, dict, lang } = useLanguage();
   const isThai = lang === "th";
@@ -43,11 +49,10 @@ const TrendsContent = () => {
 
             return {
               title: localized?.introTitle || "ไม่มีหัวข้อ",
-              content: localized?.introDesc1 || "",
-              meta:
-                localized?.introDesc2 ||
-                localized?.introDesc1?.slice(0, 80) ||
-                "",
+              content: normalizeText(localized?.introDesc1),
+              meta: normalizeText(
+                localized?.introDesc2 || localized?.introDesc1?.slice(0, 80),
+              ),
               category: cat,
               slug: `/blogs/${item.category_type}/${item.slug}`,
               featured: false,
@@ -319,10 +324,10 @@ const TrendsContent = () => {
                       </div>
                     </div>
                     <div className="flex h-auto flex-col justify-between p-4 md:h-1/2">
-                      <p className="mt-2 line-clamp-2 text-sm text-gray-500">
+                      <p className="mt-2 line-clamp-2 whitespace-pre-line text-sm text-gray-500">
                         {featuredArticle.content}
                       </p>
-                      <p className="mb-4 text-xs text-gray-500">
+                      <p className="mb-4 whitespace-pre-line text-xs text-gray-500">
                         {featuredArticle.meta}
                       </p>
                     </div>
@@ -395,7 +400,7 @@ const TrendsContent = () => {
                           <h3 className="mt-2 line-clamp-2 text-sm font-bold text-[#0B2545] sm:text-base">
                             {item.title}
                           </h3>
-                          <p className="mt-auto text-xs text-gray-500">
+                          <p className="mt-auto whitespace-pre-line text-xs text-gray-500">
                             {item.meta}
                           </p>
                         </div>
@@ -431,7 +436,7 @@ const TrendsContent = () => {
                             <h3 className="line-clamp-1 text-sm font-semibold text-[#0B2545] sm:text-base">
                               {item.title}
                             </h3>
-                            <p className="mt-1 text-xs text-gray-500">
+                            <p className="mt-1 whitespace-pre-line text-xs text-gray-500">
                               <span
                                 className={`font-bold ${cat.tag} rounded-lg px-2 py-1`}
                               >
@@ -502,7 +507,7 @@ const TrendsContent = () => {
                         <h3 className="line-clamp-1 text-sm font-semibold text-[#0B2545] sm:text-base">
                           {item.title}
                         </h3>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 whitespace-pre-line text-xs text-gray-500">
                           <span className="rounded bg-yellow-100 px-2 py-0.5 font-bold text-yellow-700">
                             {dict.Blogs_All_4}
                           </span>
@@ -560,7 +565,7 @@ const TrendsContent = () => {
                           >
                             {item.title}
                           </h3>
-                          <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-gray-600">
+                          <p className="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-relaxed text-gray-600">
                             {item.meta}
                           </p>
                         </div>
@@ -616,7 +621,7 @@ const TrendsContent = () => {
                           >
                             {item.title}
                           </h3>
-                          <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-gray-600">
+                          <p className="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-relaxed text-gray-600">
                             {item.meta}
                           </p>
                         </div>
@@ -672,7 +677,7 @@ const TrendsContent = () => {
                           >
                             {item.title}
                           </h3>
-                          <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-gray-600">
+                          <p className="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-relaxed text-gray-600">
                             {item.meta}
                           </p>
                         </div>
@@ -728,7 +733,7 @@ const TrendsContent = () => {
                           >
                             {item.title}
                           </h3>
-                          <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-gray-600">
+                          <p className="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-relaxed text-gray-600">
                             {item.meta}
                           </p>
                         </div>
@@ -784,7 +789,7 @@ const TrendsContent = () => {
                           >
                             {item.title}
                           </h3>
-                          <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-gray-600">
+                          <p className="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-relaxed text-gray-600">
                             {item.meta}
                           </p>
                         </div>

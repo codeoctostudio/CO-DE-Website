@@ -66,7 +66,6 @@ const FacebookEmbed = ({ url }) => {
 
 const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
   const { langPath } = useLanguage();
-  console.log("blogData:", blogData);
 
   const categories = {
     tutorials: {
@@ -321,7 +320,7 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                     return (
                       <span
                         key={idx}
-                        className={`rounded-full px-3.5 py-1.5 font-semibold wrap-break-word max-w-full ${
+                        className={`rounded-full px-3.5 py-1.5 font-semibold wrap-break-word whitespace-pre-line max-w-full ${
                           idx === 0
                             ? "text-lg sm:text-xl"
                             : "text-xs sm:text-sm"
@@ -359,7 +358,7 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                           }`}
                         >
                           <span className="shrink-0">✅</span>
-                          <span className="wrap-break-word w-full">
+                          <span className="wrap-break-word whitespace-pre-line w-full">
                             {itemText}
                           </span>
                         </p>
@@ -401,19 +400,19 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                   {step?.type === "sub-points" && (
                     <div className="w-full min-w-0">
                       <h3
-                        className={`mt-4 text-lg sm:text-xl font-bold text-[#042451] wrap-break-word ${
+                        className={`mt-4 text-lg sm:text-xl font-bold text-[#042451] wrap-break-word whitespace-pre-line ${
                           lang === "th" ? "looped-text" : ""
                         }`}
                       >
                         {stepTitle}
                       </h3>
-                      <p className="mt-3 text-sm sm:text-base leading-relaxed text-gray-600 wrap-break-word">
+                      <p className="mt-3 text-sm sm:text-base leading-relaxed text-gray-600 wrap-break-word whitespace-pre-line">
                         {stepContentText}
                       </p>
 
                       {Array.isArray(step?.subPoints) && (
                         <div className="mt-4 p-4 rounded-2xl bg-gray-50/70 space-y-2 text-sm sm:text-base text-gray-700 border border-gray-100 wrap-break-word w-full overflow-hidden">
-                          <p className="font-semibold text-[#042451] wrap-break-word">
+                          <p className="font-semibold text-[#042451] wrap-break-word whitespace-pre-line">
                             {step?.subPointsTitle}
                           </p>
                           {step.subPoints.map((pt, pIdx) => {
@@ -422,7 +421,7 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                             return (
                               <p
                                 key={pIdx}
-                                className={`pl-3 border-l-2 wrap-break-word ${
+                                className={`pl-3 border-l-2 wrap-break-word whitespace-pre-line ${
                                   pt?.borderColor || "border-blue-400"
                                 }`}
                               >
@@ -446,14 +445,14 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                   {step?.type === "highlight-boxes" && (
                     <div className="w-full min-w-0">
                       <h3
-                        className={`mt-4 text-lg sm:text-xl font-bold text-[#042451] wrap-break-word ${
+                        className={`mt-4 text-lg sm:text-xl font-bold text-[#042451] wrap-break-word whitespace-pre-line ${
                           lang === "th" ? "looped-text" : ""
                         }`}
                       >
                         {stepTitle}
                       </h3>
                       <div className="mt-3 space-y-3 text-xs sm:text-sm leading-relaxed text-gray-600">
-                        <p className="font-medium text-gray-800 wrap-break-word">
+                        <p className="font-medium text-gray-800 wrap-break-word whitespace-pre-line">
                           {stepContentText}
                         </p>
 
@@ -465,7 +464,7 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                               return (
                                 <div
                                   key={bIdx}
-                                  className={`p-4 rounded-2xl border wrap-break-word w-full overflow-hidden ${
+                                  className={`p-4 rounded-2xl border wrap-break-word whitespace-pre-line w-full overflow-hidden ${
                                     box?.bgClass || currentTheme.highlightBoxBg
                                   }`}
                                 >
@@ -498,14 +497,14 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                     <div className="grid items-start lg:items-center gap-6 lg:grid-cols-12 w-full min-w-0">
                       <div className="lg:col-span-7 w-full min-w-0">
                         <h3
-                          className={`mt-4 text-xl font-bold text-[#042451] sm:text-2xl wrap-break-word ${
+                          className={`mt-4 text-xl font-bold text-[#042451] sm:text-2xl wrap-break-word whitespace-pre-line ${
                             lang === "th" ? "looped-text" : ""
                           }`}
                         >
                           {stepTitle || stepLang?.mediaTitle1}
                         </h3>
 
-                        <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#183153] wrap-break-word">
+                        <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#183153] wrap-break-word whitespace-pre-line">
                           {stepLang?.text2}
                         </p>
                       </div>
@@ -513,7 +512,7 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                       <div className="lg:col-span-5 flex flex-col items-center justify-center gap-4 rounded-2xl bg-white p-4 shadow-sm w-full min-w-0">
                         {stepLang?.mediaTitle2 && (
                           <p
-                            className={`text-xl font-bold text-center text-[#042451] wrap-break-word ${
+                            className={`text-xl font-bold text-center text-[#042451] wrap-break-word whitespace-pre-line ${
                               lang === "th" ? "looped-text" : ""
                             }`}
                           >
@@ -530,13 +529,13 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                   {step?.type === "columns-3" && (
                     <div className="w-full min-w-0">
                       <h3
-                        className={`mt-4 text-lg sm:text-xl font-bold text-[#042451] wrap-break-word ${
+                        className={`mt-4 text-lg sm:text-xl font-bold text-[#042451] wrap-break-word whitespace-pre-line ${
                           lang === "th" ? "looped-text" : ""
                         }`}
                       >
                         {stepTitle}
                       </h3>
-                      <p className="mt-2 text-sm text-gray-500 wrap-break-word">
+                      <p className="mt-2 text-sm text-gray-500 wrap-break-word whitespace-pre-line">
                         {stepDesc}
                       </p>
 
@@ -553,10 +552,10 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                                   "bg-gray-50/50 border-gray-100"
                                 }`}
                               >
-                                <p className="font-bold text-center text-sm sm:text-base mb-2 wrap-break-word">
+                                <p className="font-bold text-center text-sm sm:text-base mb-2 wrap-break-word whitespace-pre-line">
                                   {colLang?.title || col?.title}
                                 </p>
-                                <p className="text-center text-xs sm:text-sm opacity-90 leading-relaxed wrap-break-word">
+                                <p className="text-center text-xs sm:text-sm opacity-90 leading-relaxed wrap-break-word whitespace-pre-line">
                                   {colLang?.desc || col?.desc}
                                 </p>
                               </div>
@@ -595,7 +594,7 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                         key={idx}
                         className="rounded-xl border border-gray-100 bg-[#fafcff] p-4 sm:p-5 wrap-break-word"
                       >
-                        <p className="text-sm sm:text-base font-bold text-[#042451] wrap-break-word">
+                        <p className="text-sm sm:text-base font-bold text-[#042451] wrap-break-word whitespace-pre-line">
                           {faq?.q}
                         </p>
                         <p className="mt-2 text-xs sm:text-sm leading-relaxed text-gray-600 wrap-break-word whitespace-pre-line">
@@ -618,7 +617,7 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
             >
               {localizedContent?.ctaTitle}
             </h2>
-            <div className="mx-auto mt-4 max-w-3xl space-y-3 text-xs sm:text-base text-gray-100 leading-relaxed wrap-break-word">
+            <div className="mx-auto mt-4 max-w-3xl space-y-3 text-xs sm:text-base text-gray-100 leading-relaxed wrap-break-word whitespace-pre-line">
               <p>{localizedContent?.ctaText3}</p>
             </div>
             <div className="mt-8 flex justify-center px-2">
@@ -631,7 +630,7 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
             </div>
             {localizedContent?.ctaFooterText && (
               <p
-                className={`mt-6 text-sm sm:text-lg font-semibold text-[#042451] wrap-break-word ${
+                className={`mt-6 text-sm sm:text-lg font-semibold text-[#042451] wrap-break-word whitespace-pre-line ${
                   lang === "th" ? "looped-text" : ""
                 }`}
               >

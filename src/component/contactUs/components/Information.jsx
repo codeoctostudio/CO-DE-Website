@@ -33,33 +33,44 @@ const Information = () => {
       text2: "Floor 3. Mille Malle , Sukhumvit 20",
       key: "logo5",
     },
+    {
+      portal:
+        "https://www.google.com/maps/dir/?api=1&destination=695+Moo+12+Bang+Kaeo+Bang+Phli+District+Samut+Prakan+10540",
+      logo: location,
+      text: "CO-DE academy x Project Lab.",
+      text2:
+        "Wonderwild Building, 5th Floor, Happitat at The Forestias, Bangna",
+      key: "logo6",
+      stacked: true,
+    },
   ];
+
   const contactList = contacts.map((contact) => (
-    <div
-      className="sm:text-md my-1  flex text-sm font-bold text-white lg:text-xl"
-      key={contact.key}
-    >
+    <div key={contact.key} className="my-1 flex items-center text-white">
+      {/* แก้ไขจุดที่ 1: ใส่ width/height และถอด className h/w บางส่วนออก */}
       <Image
         src={contact.logo}
-        alt="logo"
-        className={`mr-3  h-8.75 w-8.75`}
-        loading="eager"
+        alt={`${contact.text} logo`}
+        width={35}
+        height={35}
+        className="mr-3 shrink-0"
+        priority
+        sizes="34px"
       />
-      <div>
-        <a href={contact.portal} rel="noopener noreferrer" target="_blank">
-          {contact.text}
-        </a>
-        {contact.key == "logo5" && (
-          <a
-            className="block"
-            href={contact.portal}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
+
+      <a
+        href={contact.portal}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex flex-col justify-center text-xs font-bold wrap-anywhere sm:text-base"
+      >
+        <span>{contact.text}</span>
+        {contact.text2 && (
+          <span className="text-sm font-normal sm:text-base">
             {contact.text2}
-          </a>
+          </span>
         )}
-      </div>
+      </a>
     </div>
   ));
 
