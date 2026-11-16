@@ -413,7 +413,7 @@ const DynamicBlogContent = ({ dict = {}, lang = "th", blogData = {} }) => {
                       {Array.isArray(step?.subPoints) && (
                         <div className="mt-4 p-4 rounded-2xl bg-gray-50/70 space-y-2 text-sm sm:text-base text-gray-700 border border-gray-100 wrap-break-word w-full overflow-hidden">
                           <p className="font-semibold text-[#042451] wrap-break-word whitespace-pre-line">
-                            {step?.subPointsTitle}
+                            {stepLang?.subPointsTitle ?? step?.subPointsTitle}
                           </p>
                           {step.subPoints.map((pt, pIdx) => {
                             const ptLang =

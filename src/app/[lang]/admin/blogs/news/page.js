@@ -246,13 +246,12 @@ export default function NewBlogPage() {
                   title: st.th?.title || st.th?.desc || "",
                   content: st.th?.desc || st.th?.content || "",
                   subPointsTitle:
-                    st.subPointsTitle || st.th?.subPointsTitle || "",
+                    st.th?.subPointsTitle || st.subPointsTitle || "",
                 },
                 en: {
                   title: st.en?.title || st.en?.desc || "",
                   content: st.en?.desc || st.en?.content || "",
-                  subPointsTitle:
-                    st.subPointsTitle || st.en?.subPointsTitle || "",
+                  subPointsTitle: st.en?.subPointsTitle || "",
                 },
                 subPoints: normList(st.subPoints, normSubPoint),
                 boxes: normList(st.boxes, normBox),
