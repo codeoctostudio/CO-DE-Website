@@ -42,10 +42,11 @@ const Footer = () => {
     },
     {
       portal:
-        "https://www.google.com/maps/dir/?api=1&destination=695+Moo+12+Bang+Kaeo+Bang+Phli+District+Samut+Prakan+10540",
+        "https://www.google.com/maps/dir/?api=1&destination=13.6559593,100.6654977&travelmode=driving",
       logo: img5,
       text: "CO-DE academy x Project Lab.",
-      text2: "Wonderwild Building, 5th Floor, Happitat at The Forestias, Bangna",
+      text2:
+        "Wonderwild Building, 5th Floor, Happitat at The Forestias, Bangna",
       key: "logo6",
       stacked: true,
     },
