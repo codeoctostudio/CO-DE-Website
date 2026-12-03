@@ -3,10 +3,12 @@ import { getDictionary } from "@/lib/dictionary";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
+  const TH = "Microbit : สร้างสรรค์และเชื่อมต่อโลกดิจิทัล";
+  const EN = "Microbit : Get creative and connected";
+  const CF = lang === "th" ? TH : EN;
 
   return {
-    title: dict?.Course_creative_3dmodeling_Page || "CO-DE academy",
+    title: CF,
     description:
       "สถาบันสอน Coding สำหรับเด็กอายุ 4-15 ปี เปลี่ยนความชอบเล่นเกมให้เป็นทักษะอนาคต เรียนสนุก เข้าใจง่าย ปูพื้นฐานตั้งแต่ Block Code (Scratch, Roblox) ไปจนถึง Text Code (Python, Java) พร้อมเสริมสร้างกระบวนการคิดอย่างเป็นระบบและความคิดสร้างสรรค์",
     keywords: [
